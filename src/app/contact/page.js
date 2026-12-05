@@ -1,6 +1,5 @@
 import { PageHero } from "@/components/shared/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { SocialLinks } from "@/components/shared/SocialLinks";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/data/site";
 
@@ -56,16 +55,13 @@ export default function ContactPage() {
                     {site.phone}
                   </a>
                 </div>
-                <div className="flex flex-col gap-2.5 border-b border-(--line) px-10 py-[34px] max-sm:px-[26px]">
+                <div className="flex flex-col gap-2.5 px-10 py-[34px] max-sm:px-[26px]">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ash">
                     Based
                   </span>
                   <span className="text-[19px] font-bold tracking-tight">
                     Remote-first · Global support, 24/7
                   </span>
-                </div>
-                <div className="px-10 pb-[6px] pt-[30px] max-sm:px-[26px]">
-                  <SocialLinks />
                 </div>
               </div>
               <ContactForm />

@@ -19,7 +19,7 @@ function initialsOf(name) {
  * Layout: a tinted header band carrying the service category, a portrait
  * straddling the band's lower edge, then the quote, rating and a name badge.
  *
- * Reviewers have no photos (the source reviews are Facebook recommendations),
+ * Reviewers have no photos (the source reviews carry none),
  * so the portrait falls back to a monogram. Add `avatar: "/reviews/name.jpg"`
  * to an entry in src/data/testimonials.js and it renders the image instead —
  * nothing else needs changing.

@@ -14,18 +14,6 @@ export const site = {
   email: "info@noircreativellc.com",
   phone: "+1 (628) 272-4787",
   phoneHref: "tel:+16282724787",
-  socials: [
-    {
-      label: "Facebook",
-      href: "https://www.facebook.com/share/19Z97rLmGv/",
-      key: "facebook",
-    },
-    {
-      label: "Instagram",
-      href: "https://instagram.com/noircreativellc",
-      key: "instagram",
-    },
-  ],
 };
 
 export const navLinks = [

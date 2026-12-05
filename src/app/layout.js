@@ -4,7 +4,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
-import WhatsAppButton from "@/components/shared/WhatsAppButton";
 import { site } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -102,11 +101,6 @@ export default function RootLayout({ children }) {
         <Footer />
         <BackToTop />
         <ThemeToggle className="fixed bottom-[10rem] right-[30px] z-50 shadow-lg" />
-        <WhatsAppButton
-          variant="floating"
-          phoneNumber={site.phone}
-          message="Hi Noir Creative! I found you via your website and would like to chat."
-        />
       </body>
     </html>
   );

@@ -24,8 +24,6 @@ const SITE = {
   email: process.env.CONTACT_EMAIL || "info@noircreativellc.com",
   phone: "+1 (628) 272-4787",
   phoneHref: "tel:+16282724787",
-  facebook: "https://www.facebook.com/share/19Z97rLmGv/",
-  instagram: "https://instagram.com/noircreativellc",
 };
 
 export function fromEmail() {
@@ -107,11 +105,6 @@ function shell({ preheader, children, cta }) {
                         <a href="mailto:${esc(SITE.email)}" style="color:${TOKENS.ash};text-decoration:underline;">${esc(SITE.email)}</a>
                         <span style="color:${TOKENS.lineStrong};">&nbsp;·&nbsp;</span>
                         <a href="${SITE.phoneHref}" style="color:${TOKENS.ash};text-decoration:none;">${esc(SITE.phone)}</a>
-                      </div>
-                      <div style="text-align:center;font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;margin-top:12px;">
-                        <a href="${SITE.facebook}" style="color:${TOKENS.ash};text-decoration:none;font-weight:600;">Facebook</a>
-                        <span style="color:${TOKENS.lineStrong};">&nbsp;·&nbsp;</span>
-                        <a href="${SITE.instagram}" style="color:${TOKENS.ash};text-decoration:none;font-weight:600;">Instagram</a>
                       </div>
                       <div style="text-align:center;font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;color:${TOKENS.ash};margin-top:12px;">
                         <a href="${SITE_URL}" style="color:${TOKENS.ash};text-decoration:underline;">${SITE_URL.replace(/^https?:\/\//, "")}</a>

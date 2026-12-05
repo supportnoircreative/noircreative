@@ -196,7 +196,7 @@ export const amazonVa = {
       {
         id: "03",
         title: "Run",
-        body: "Your account team works inside Seller Central and Walmart Seller Center every day, with role-scoped access. Slack or WhatsApp for anything urgent.",
+        body: "Your account team works inside Seller Central and Walmart Seller Center every day, with role-scoped access. Slack or email for anything urgent.",
       },
       {
         id: "04",

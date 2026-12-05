@@ -24,7 +24,6 @@ export function organizationSchema() {
     email: site.email,
     telephone: site.phone,
     image: abs("/images/og-default.png"),
-    sameAs: site.socials.map((s) => s.href),
   };
 }
 

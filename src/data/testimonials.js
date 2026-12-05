@@ -1,8 +1,8 @@
-/* Real client reviews, transcribed from the Facebook recommendations in
-   public/reviews/ (page shows "100% recommend · 8 reviews"), newest first.
+/* Real client reviews, transcribed from the review screenshots
+   (page showed "100% recommend · 8 reviews"), newest first.
 
    Notes on the transcription:
-   • Facebook recommendations have no star rating — every entry here is a
+   • The source reviews have no star rating — every entry here is a
      positive "recommends", so all are recorded as 5. (Patti Yost's review
      literally says "10 out of 10 stars!")
    • `category` is inferred from what each review describes (logo, website,

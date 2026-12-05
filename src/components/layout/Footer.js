@@ -2,8 +2,6 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import { AMAZON_PATH } from "@/data/amazonVa";
 import { LogoWordmark } from "@/components/layout/LogoWordmark";
-import { SocialLinks } from "@/components/shared/SocialLinks";
-import WhatsAppButton from "@/components/shared/WhatsAppButton";
 
 const studioLinks = [
   { label: "About", href: "/about" },
@@ -61,13 +59,6 @@ export function Footer() {
                   Start a project →
                 </Link>
               </li>
-              <li>
-                <WhatsAppButton
-                  phoneNumber={site.phone}
-                  message="Hi Noir Creative! I found you via your website and would like to chat."
-                  label="Chat on WhatsApp"
-                />
-              </li>
             </ul>
           </div>
         </div>
@@ -76,7 +67,6 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} Noir Creative LLC. All rights reserved.
           </span>
-          <SocialLinks itemClassName="size-[34px]" />
         </div>
       </div>
     </footer>
