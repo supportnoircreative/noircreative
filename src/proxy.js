@@ -1,12 +1,8 @@
 import { NextResponse } from "next/server";
 
 /**
- * Site-wide notice switch. While true, every page request gets the notice
+ * Maintenance switch. While true, every page request gets the holding page
  * below instead of the site. Set to false and push to bring the site back.
- *
- * Current notice: the business Facebook page and WhatsApp were compromised,
- * so visitors are told not to use them. The phone number is deliberately not
- * shown, as it is the compromised WhatsApp number.
  *
  * The page is sent with 503 + Retry-After, which tells search engines the
  * outage is temporary so they keep the existing index rather than dropping
@@ -24,79 +20,53 @@ const PAGE = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Security notice | Noir Creative LLC</title>
-<meta name="description" content="Noir Creative LLC's Facebook page and business WhatsApp have been hacked. Please do not contact us through them.">
+<title>Under maintenance | Noir Creative LLC</title>
 <link rel="icon" href="/images/logo-mark-512.png">
 <style>
-  :root { --ink:#0a0a0b; --raised:#131315; --bone:#f4f4ef; --lime:#c6f24e; --ash:#8b8f96; --warn:#ff6b5b; --line:rgba(244,244,239,.1); }
+  :root { --ink:#0a0a0b; --raised:#131315; --bone:#f4f4ef; --lime:#c6f24e; --ash:#8b8f96; --line:rgba(244,244,239,.1); }
   * { box-sizing:border-box; margin:0; }
   html, body { height:100%; }
   body {
     min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
     padding:48px 24px; background:var(--ink); color:var(--bone); text-align:center;
-    background-image:radial-gradient(circle at 85% 0%, rgba(255,107,91,.10), transparent 45%),
+    background-image:radial-gradient(circle at 85% 0%, rgba(198,242,78,.10), transparent 45%),
                      radial-gradient(circle at 10% 100%, rgba(198,242,78,.05), transparent 40%);
     font-family:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  main { max-width:680px; display:flex; flex-direction:column; align-items:center; }
   .brand { font-weight:800; font-size:15px; letter-spacing:.32em; text-transform:uppercase; }
   .brand span { color:var(--lime); }
   .badge {
-    display:inline-flex; align-items:center; gap:10px; margin-top:48px; padding:8px 16px;
-    border:1px solid rgba(255,107,91,.35); border-radius:999px; background:rgba(255,107,91,.08);
+    display:inline-flex; align-items:center; gap:10px; margin-top:56px; padding:8px 16px;
+    border:1px solid var(--line); border-radius:999px; background:var(--raised);
     font:600 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing:.16em;
-    text-transform:uppercase; color:var(--warn);
+    text-transform:uppercase; color:var(--ash);
   }
-  .dot { width:7px; height:7px; border-radius:50%; background:var(--warn); animation:pulse 1.8s ease-in-out infinite; }
+  .dot { width:7px; height:7px; border-radius:50%; background:var(--lime); animation:pulse 1.8s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
   h1 {
-    margin-top:26px; font-size:clamp(34px, 5.6vw, 64px); line-height:1.05;
-    letter-spacing:-.035em; font-weight:700;
+    margin-top:28px; max-width:16ch; font-size:clamp(38px, 6.4vw, 76px); line-height:1.02;
+    letter-spacing:-.04em; font-weight:700;
   }
-  h1 em { font-style:normal; color:var(--warn); }
-  .lead { margin-top:22px; max-width:52ch; font-size:17px; line-height:1.65; color:#c9ccd0; }
-  .card {
-    margin-top:36px; width:100%; padding:26px 28px; text-align:left;
-    border:1px solid var(--line); border-radius:20px; background:var(--raised);
-  }
-  .card h2 { font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ash); }
-  .card ul { margin-top:16px; padding:0; list-style:none; display:flex; flex-direction:column; gap:12px; }
-  .card li { display:flex; gap:12px; font-size:15.5px; line-height:1.55; color:#d6d8db; }
-  .card li::before { content:"\\2715"; flex:none; color:var(--warn); font-weight:700; }
-  .contact { margin-top:30px; font-size:15px; color:#b9bcc1; }
+  h1 em { font-style:normal; color:var(--lime); }
+  p { margin-top:24px; max-width:46ch; font-size:16.5px; line-height:1.65; color:#b9bcc1; }
   a.mail {
-    display:inline-block; margin-top:14px; padding:15px 28px; border-radius:999px;
+    display:inline-block; margin-top:40px; padding:15px 28px; border-radius:999px;
     background:var(--lime); color:var(--ink); font-weight:700; font-size:15px; text-decoration:none;
     transition:transform .2s ease;
   }
   a.mail:hover { transform:translateY(-2px); }
-  .sign { margin-top:40px; font-size:15px; color:#c9ccd0; }
-  .sign strong { display:block; color:var(--bone); font-size:17px; }
-  footer { margin-top:56px; font-size:12.5px; color:var(--ash); }
+  footer { margin-top:72px; font-size:12.5px; color:var(--ash); }
   @media (prefers-reduced-motion: reduce) { .dot { animation:none; } a.mail { transition:none; } }
 </style>
 </head>
 <body>
   <main>
     <div class="brand">Noir<span>.</span> Creative</div>
-    <div class="badge"><span class="dot" aria-hidden="true"></span>Security notice</div>
-    <h1>Our Facebook page and business WhatsApp have been <em>hacked.</em></h1>
-    <p class="lead">Please refrain from contacting Noir Creative LLC through our Facebook page or our business WhatsApp. Messages from these accounts are not from us.</p>
-
-    <div class="card">
-      <h2>Until further notice</h2>
-      <ul>
-        <li>Do not reply to messages from our Facebook page or business WhatsApp.</li>
-        <li>Do not send payments, passwords, codes or account details through them.</li>
-        <li>Do not click links sent from those accounts.</li>
-      </ul>
-    </div>
-
-    <p class="contact">To reach us safely, email us directly:</p>
+    <div class="badge"><span class="dot" aria-hidden="true"></span>Under maintenance</div>
+    <h1>We&rsquo;re refining things <em>behind the scenes.</em></h1>
+    <p>Our website is temporarily offline while we make some improvements. We&rsquo;ll be back shortly. In the meantime, we&rsquo;re still taking on projects.</p>
     <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
-
-    <p class="sign"><strong>Daniel</strong>Founder, Noir Creative LLC</p>
   </main>
   <footer>&copy; ${new Date().getFullYear()} Noir Creative LLC</footer>
 </body>
@@ -111,7 +81,7 @@ export function proxy(request) {
   };
 
   if (request.nextUrl.pathname.startsWith("/api/")) {
-    return NextResponse.json({ error: "Site temporarily unavailable" }, { status: 503, headers });
+    return NextResponse.json({ error: "Site under maintenance" }, { status: 503, headers });
   }
 
   return new NextResponse(PAGE, {
