@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
 
 /**
- * Site-wide notice switch. While true, every page request gets the notice
- * below instead of the site. Set to false and push to bring the site back.
+ * One codebase, two domains, split by hostname:
+ *
+ *  - Requests for the old Noir Creative domain (NOTICE_HOSTS) get the security
+ *    notice below and nothing else, while NOTICE_ON is true.
+ *  - Every other host (gridspaceagency.com, *.vercel.app previews, localhost)
+ *    gets the Grid Space site untouched.
+ *
+ * Set NOTICE_ON to false to stop serving the notice on the old domain.
  *
  * Current notice: the business Facebook page and WhatsApp were compromised,
  * so visitors are told not to use them. The phone number is deliberately not
@@ -13,7 +19,8 @@ import { NextResponse } from "next/server";
  * the pages. Static files (_next, images, icons, robots.txt) still pass
  * through untouched.
  */
-const MAINTENANCE = true;
+const NOTICE_ON = true;
+const NOTICE_HOSTS = ["noircreativellc.com"]; // apex and any subdomain (www)
 
 const RETRY_AFTER_SECONDS = 60 * 60 * 24; // ask crawlers to check back in a day
 const EMAIL = "info@noircreativellc.com";
@@ -26,7 +33,7 @@ const PAGE = `<!DOCTYPE html>
 <meta name="robots" content="noindex">
 <title>Security notice | Noir Creative LLC</title>
 <meta name="description" content="Noir Creative LLC's Facebook page and business WhatsApp have been hacked. Please do not contact us through them.">
-<link rel="icon" href="/images/logo-mark-512.png">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgNDQwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjQ0MCI+PHJlY3Qgd2lkdGg9IjQ0MCIgaGVpZ2h0PSI0NDAiIGZpbGw9IiMwQTBBMEIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5Ni4xLDMwOS4yKSI+PHBhdGggZD0iTTE2LjUwIDAuMDBWLTE3NS4wMEg3OS4yNUwxMTQuMDAgLTIyLjUwSDExOC41MFYtMTc1LjAwSDE1MS4wMFYwLjAwSDg4LjI1TDUzLjUwIC0xNTIuNTBINDkuMDBWMC4wMFoiIGZpbGw9IiNGNEY0RUYiLz48L2c+PGNpcmNsZSBjeD0iMzEzLjU3IiBjeT0iMjc4LjkwIiByPSIzMC4zNSIgZmlsbD0iI0M2RjI0RSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMxMy41NywyNzguOTApIHJvdGF0ZSgwKSIgZmlsbD0iIzBBMEEwQiIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNIDAsMjIuOTcgQyAtNi43OSw2Ljc5IC0xNC4wOSwtNC4xOCAtMTUuOTIsLTExLjQ4IEMgLTE2LjgzLC0xNi40NCAtMTUuNjYsLTIwLjA5IC0xMS40OCwtMjAuMDkgTCAxMS40OCwtMjAuMDkgQyAxNS42NiwtMjAuMDkgMTYuODMsLTE2LjQ0IDE1LjkyLC0xMS40OCBDIDE0LjA5LC00LjE4IDYuNzksNi43OSAwLDIyLjk3IFogTSAtMy43MSwtOS43OSBhIDMuNzEsMy43MSAwIDEsMCA3LjQxLDAgYSAzLjcxLDMuNzEgMCAxLDAgLTcuNDEsMCBaIE0gLTEuNjQsLTkuNzkgTCAxLjY0LC05Ljc5IEwgMC4yOSwyMC44OCBMIC0wLjI5LDIwLjg4IFoiLz48L2c+PC9zdmc+">
 <style>
   :root { --ink:#0a0a0b; --raised:#131315; --bone:#f4f4ef; --lime:#c6f24e; --ash:#8b8f96; --warn:#ff6b5b; --line:rgba(244,244,239,.1); }
   * { box-sizing:border-box; margin:0; }
@@ -102,8 +109,19 @@ const PAGE = `<!DOCTYPE html>
 </body>
 </html>`;
 
+function isNoticeHost(request) {
+  const host = (request.headers.get("host") || "").toLowerCase().split(":")[0];
+  return NOTICE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+}
+
 export function proxy(request) {
-  if (!MAINTENANCE) return NextResponse.next();
+  if (!NOTICE_ON || !isNoticeHost(request)) return NextResponse.next();
+
+  // On the old domain, files (images, robots.txt, sitemap.xml) are not served
+  // either: they would expose the new brand and point crawlers at its URLs.
+  if (/\.[a-zA-Z0-9]+$/.test(request.nextUrl.pathname)) {
+    return new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+  }
 
   const headers = {
     "Retry-After": String(RETRY_AFTER_SECONDS),
@@ -121,7 +139,7 @@ export function proxy(request) {
 }
 
 export const config = {
-  // Everything except Next's build assets and files with an extension
-  // (images, icons, robots.txt, sitemap.xml).
-  matcher: ["/((?!_next/static|_next/image|.*\\.[a-zA-Z0-9]+$).*)"],
+  // Everything except Next's build assets. Files are included so the old
+  // domain can refuse them; on the new domain they pass straight through.
+  matcher: ["/((?!_next/static|_next/image).*)"],
 };

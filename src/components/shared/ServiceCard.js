@@ -144,7 +144,7 @@ export function ServiceCard({ service, descriptionKey = "short", className }) {
       {/* ----- Desktop (md+): heading, description opens itself on focus ----- */}
       <div className="relative z-[1] hidden md:block">
         <div className="mb-[14px] font-mono text-xs font-semibold text-ash">{service.id}</div>
-        <div className="mb-[26px] flex size-[50px] items-center justify-center rounded-full border border-(--line-strong) bg-[linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,0)_60%)] text-lime shadow-[0_1px_0_rgba(255,255,255,.09)_inset,0_-6px_10px_rgba(0,0,0,.35)_inset,0_6px_14px_-6px_rgba(0,0,0,.6)] transition-all duration-[350ms] group-hover:-translate-y-[5px] group-hover:border-lime group-hover:bg-lime group-hover:text-ink group-hover:shadow-[0_1px_0_rgba(255,255,255,.5)_inset,0_10px_24px_-6px_rgba(198,242,78,.55)]">
+        <div className="mb-[26px] flex size-[50px] items-center justify-center rounded-full border border-(--line-strong) bg-[linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,0)_60%)] text-lime shadow-[0_1px_0_rgba(255,255,255,.09)_inset,0_-6px_10px_rgba(0,0,0,.35)_inset,0_6px_14px_-6px_rgba(0,0,0,.6)] transition-all duration-[350ms] group-hover:-translate-y-[5px] group-hover:border-lime group-hover:bg-lime group-hover:text-ink group-hover:shadow-[0_1px_0_rgba(255,255,255,.5)_inset,0_10px_24px_-6px_rgba(255,45,45,.55)]">
           <Icon size={20} strokeWidth={1.6} className="drop-shadow-[0_1px_1px_rgba(0,0,0,.4)]" />
         </div>
         <h3 className="mb-[11px] text-[19px] font-bold">{service.title}</h3>

@@ -125,7 +125,7 @@ export function AmazonProcess() {
                     onClick={() => setActive((i) => Math.min(last, i + 1))}
                     disabled={active === last}
                     aria-label="Next step"
-                    className="flex size-12 items-center justify-center rounded-full border border-transparent bg-lime text-ink transition-all duration-300 hover:bg-[#d6ff69] disabled:pointer-events-none disabled:opacity-35"
+                    className="flex size-12 items-center justify-center rounded-full border border-transparent bg-lime text-ink transition-all duration-300 hover:bg-[#ff5656] disabled:pointer-events-none disabled:opacity-35"
                   >
                     <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
                   </button>

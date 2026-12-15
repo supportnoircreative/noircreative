@@ -51,9 +51,9 @@ export function TestimonialCard({ testimonial: t, onExpand }) {
 
   return (
     <article
-      className="testi-card flex h-[var(--card-h)] flex-col overflow-hidden rounded-2xl border border-lime bg-ink-raised text-center shadow-[0_0_0_1px_rgba(198,242,78,.2),0_10px_30px_-14px_rgba(198,242,78,.35)]"
+      className="testi-card flex h-[var(--card-h)] flex-col overflow-hidden rounded-2xl border border-lime bg-ink-raised text-center shadow-[0_0_0_1px_rgba(255,45,45,.2),0_10px_30px_-14px_rgba(255,45,45,.35)]"
     >
-      {/* ---- header band: category + nib watermark ---- */}
+      {/* ---- header band: category + G-mark watermark ---- */}
       <div className="testi-band relative flex h-[86px] flex-none items-start justify-center pt-6">
         <span aria-hidden="true" className="testi-band-mark" />
         <span className="relative font-mono text-[10.5px] font-semibold uppercase tracking-[0.2em] text-ash">

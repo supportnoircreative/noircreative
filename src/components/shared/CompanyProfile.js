@@ -40,7 +40,7 @@ export function CompanyProfile({ long = false }) {
           <Reveal>
             <div className="about-copy">
               <p className="m-0 mb-8 max-w-[52ch] text-base text-[#3E423B]">
-                Noir Creative provides quick, efficient, and accountable solutions for the growing
+                Grid Space provides quick, efficient, and accountable solutions for the growing
                 need for online businesses and services. We&apos;ve earned a reputation for
                 professionalism and commitment fulfillment: websites and brand systems that fuse
                 original, imaginative concepts with the unmatched talent of an in-house team.

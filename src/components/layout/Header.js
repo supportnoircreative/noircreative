@@ -144,7 +144,7 @@ export function Header() {
               className={cn(
                 "flex size-11 flex-none items-center justify-center rounded-full border transition-colors duration-200 lg:hidden",
                 isOpen
-                  ? "border-lime bg-lime text-ink shadow-[0_0_18px_rgba(198,242,78,.45)] hover:bg-lime/90"
+                  ? "border-lime bg-lime text-ink shadow-[0_0_18px_rgba(255,45,45,.45)] hover:bg-lime/90"
                   : "surface-hover border-(--line-strong) bg-transparent text-text-1"
               )}
             >
@@ -166,7 +166,7 @@ export function Header() {
           type="button"
           onClick={() => setIsOpen(false)}
           aria-label="Close menu"
-          className="group absolute top-[22px] right-5 z-[2] flex size-11 items-center justify-center rounded-full border border-lime bg-lime text-ink shadow-[0_0_18px_rgba(198,242,78,.45)] transition-colors duration-200 hover:bg-lime/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2"
+          className="group absolute top-[22px] right-5 z-[2] flex size-11 items-center justify-center rounded-full border border-lime bg-lime text-ink shadow-[0_0_18px_rgba(255,45,45,.45)] transition-colors duration-200 hover:bg-lime/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2"
         >
           <X size={20} strokeWidth={2.2} />
         </button>

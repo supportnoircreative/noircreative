@@ -1,30 +1,31 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Noir Creative LLC — brand system (migrated from oldcode/css/style.css)
-   Ink #0A0A0B · Bone #F4F4EF · Signal Lime #C6F24E · Violet Pulse #7C5CFF · Ash #6E7278
+   Grid Space — brand system
+   Navy #081430 · Bone #F4F4EF · Signal Red #FF2D2D (token still named --lime) · Violet Pulse #7C5CFF · Ash #8D93A3
    Rule: flat color only, no gradients. Lime = clickable things only.
    Layout language: oversized display type, alternating ink/bone sections,
    pill CTAs, a scrolling service marquee, numbered badges. 60% ink / 30% bone / 10% lime.
    ========================================================================== */
 
 :root {
-  --ink: #0a0a0b;
-  --ink-raised: #131315;
+  --ink: #081430;
+  --ink-raised: #0f2150;
   --bone: #f4f4ef;
-  --lime: #c6f24e;
+  --lime: #ff2d2d;
   --violet: #7c5cff;
   /* Lightened from #6E7278, which measured 4.09:1 on --ink and 3.84:1 on
      --ink-raised and so failed WCAG AA (4.5:1) for the small labels, eyebrows
-     and captions that use it. #828793 measures 5.50:1 and 5.16:1. The light
+     and captions that use it. #8D93A3 measures ~5.9:1 on navy and ~5.2:1 on
+     navy-raised. The light
      theme keeps its own --ash below, which already passes at 4.78:1. */
-  --ash: #828793;
+  --ash: #8d93a3;
   --mute: #9aa0a6;
   --body: #b4b8be;
   --line: rgba(255, 255, 255, 0.1);
   --line-strong: rgba(255, 255, 255, 0.18);
-  --line-on-bone: rgba(10, 10, 11, 0.12);
-  --line-on-bone-strong: rgba(10, 10, 11, 0.22);
+  --line-on-bone: rgba(8, 20, 48, 0.12);
+  --line-on-bone-strong: rgba(8, 20, 48, 0.22);
   --radius: 2px;
   --maxw: 1220px;
   --ease: cubic-bezier(0.16, 0.8, 0.24, 1);
@@ -32,20 +33,20 @@
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 -1px 0 rgba(0, 0, 0, 0.4) inset,
     0 24px 48px -24px rgba(0, 0, 0, 0.75), 0 8px 16px -8px rgba(0, 0, 0, 0.6);
   --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 -1px 0 rgba(0, 0, 0, 0.4) inset,
-    0 34px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(198, 242, 78, 0.18),
-    0 20px 50px -14px rgba(198, 242, 78, 0.22);
-  --shadow-card-bone: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 20px 44px -22px rgba(10, 10, 11, 0.35),
-    0 6px 14px -8px rgba(10, 10, 11, 0.18);
-  --shadow-card-bone-hover: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 30px 56px -20px rgba(10, 10, 11, 0.45),
-    0 0 0 1px rgba(10, 10, 11, 0.08);
+    0 34px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 45, 45, 0.18),
+    0 20px 50px -14px rgba(255, 45, 45, 0.22);
+  --shadow-card-bone: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 20px 44px -22px rgba(8, 20, 48, 0.35),
+    0 6px 14px -8px rgba(8, 20, 48, 0.18);
+  --shadow-card-bone-hover: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 30px 56px -20px rgba(8, 20, 48, 0.45),
+    0 0 0 1px rgba(8, 20, 48, 0.08);
 
   /* theme-role tokens — dark is the default site theme */
   color-scheme: dark;
   --surface: var(--ink);
   --ink-raised-role: var(--ink-raised);
   --text-1: var(--bone);
-  --hero-fade-1: rgba(10, 10, 11, 0.05);
-  --hero-fade-2: rgba(10, 10, 11, 0.42);
+  --hero-fade-1: rgba(8, 20, 48, 0.05);
+  --hero-fade-2: rgba(8, 20, 48, 0.42);
 }
 
 :root[data-theme="light"] {
@@ -56,8 +57,8 @@
   --body: #4a4e48;
   --ash: #6c7169;
   --mute: #7c8079;
-  --line: rgba(10, 10, 11, 0.1);
-  --line-strong: rgba(10, 10, 11, 0.18);
+  --line: rgba(8, 20, 48, 0.1);
+  --line-strong: rgba(8, 20, 48, 0.18);
   --hero-fade-1: rgba(244, 244, 239, 0.05);
   --hero-fade-2: rgba(244, 244, 239, 0.55);
 }
@@ -207,8 +208,8 @@ body::before {
   height: 11px;
   background: var(--lime);
   flex: none;
-  -webkit-mask-image: url("/images/mark-nib-solid.svg");
-  mask-image: url("/images/mark-nib-solid.svg");
+  -webkit-mask-image: url("/images/logo-mark.svg");
+  mask-image: url("/images/logo-mark.svg");
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: contain;
@@ -313,8 +314,8 @@ body::before {
 }
 .code-chip--lime {
   color: var(--lime);
-  border-color: rgba(198, 242, 78, 0.4);
-  box-shadow: 0 12px 26px -14px rgba(198, 242, 78, 0.25);
+  border-color: rgba(255, 45, 45, 0.4);
+  box-shadow: 0 12px 26px -14px rgba(255, 45, 45, 0.25);
 }
 .code-chip--violet {
   color: var(--violet);
@@ -478,7 +479,7 @@ body::before {
 }
 .to-top:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -10px rgba(198, 242, 78, 0.55);
+  box-shadow: 0 12px 28px -10px rgba(255, 45, 45, 0.55);
 }
 
 /* ---------- toast ---------- */
@@ -551,10 +552,10 @@ select {
 }
 select option {
   background-color: #ffffff;
-  color: #0a0a0b;
+  color: #081430;
 }
 
-/* ---------- CTA banner nib watermark ---------- */
+/* ---------- CTA banner G-mark watermark ---------- */
 .cta-mark {
   position: absolute;
   top: 50%;
@@ -565,8 +566,8 @@ select option {
   background: var(--lime);
   opacity: 0.05;
   pointer-events: none;
-  -webkit-mask-image: url("/images/mark-nib-solid.svg");
-  mask-image: url("/images/mark-nib-solid.svg");
+  -webkit-mask-image: url("/images/logo-mark.svg");
+  mask-image: url("/images/logo-mark.svg");
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: contain;
@@ -577,7 +578,7 @@ select option {
 
 /* ---------- header ---------- */
 :root {
-  --header-bg: rgba(10, 10, 11, 0.62);
+  --header-bg: rgba(8, 20, 48, 0.62);
 }
 :root[data-theme="light"] {
   --header-bg: rgba(244, 244, 239, 0.66);
@@ -585,7 +586,7 @@ select option {
 
 /* scrim behind the header when the page sits at the top (theme-aware) */
 .header-fade {
-  background: linear-gradient(rgba(10, 10, 11, 0.55), rgba(10, 10, 11, 0));
+  background: linear-gradient(rgba(8, 20, 48, 0.55), rgba(8, 20, 48, 0));
 }
 [data-theme="light"] .header-fade {
   background: linear-gradient(rgba(244, 244, 239, 0.92), rgba(244, 244, 239, 0));
@@ -612,7 +613,7 @@ select option {
   border-color: var(--line-strong);
 }
 [data-theme="light"] .surface-hover:hover {
-  background-color: rgba(10, 10, 11, 0.05);
+  background-color: rgba(8, 20, 48, 0.05);
   border-color: var(--line-on-bone-strong);
 }
 
@@ -671,12 +672,12 @@ select option {
   color: var(--ink);
 }
 [data-theme="light"] .code-chip {
-  background: rgba(10, 10, 11, 0.045);
+  background: rgba(8, 20, 48, 0.045);
   color: var(--ash);
 }
 [data-theme="light"] .code-chip--lime {
   color: var(--ink);
-  border-color: rgba(10, 10, 11, 0.3);
+  border-color: rgba(8, 20, 48, 0.3);
 }
 [data-theme="light"] .marquee-sep,
 [data-theme="light"] .star,
@@ -700,7 +701,7 @@ select option {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border-color: rgba(198, 242, 78, 0.45);
+  border-color: rgba(255, 45, 45, 0.45);
   background: var(--ink-raised-role);
   animation: amazon-breathe 3.4s var(--ease) infinite;
   /* the out-of-flow smile lives in the extra bottom padding, which keeps the
@@ -722,7 +723,7 @@ select option {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(198, 242, 78, 0.22),
+    rgba(255, 45, 45, 0.22),
     transparent
   );
   transition: transform 0.75s var(--ease-premium);
@@ -733,21 +734,21 @@ select option {
 @keyframes amazon-breathe {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(198, 242, 78, 0);
+    box-shadow: 0 0 0 0 rgba(255, 45, 45, 0);
   }
   50% {
-    box-shadow: 0 0 0 4px rgba(198, 242, 78, 0.09), 0 10px 30px -14px rgba(198, 242, 78, 0.5);
+    box-shadow: 0 0 0 4px rgba(255, 45, 45, 0.09), 0 10px 30px -14px rgba(255, 45, 45, 0.5);
   }
 }
 [data-theme="light"] .btn-amazon {
-  border-color: rgba(10, 10, 11, 0.28);
+  border-color: rgba(8, 20, 48, 0.28);
   background: #ffffff;
 }
 [data-theme="light"] .btn-amazon:hover {
   border-color: var(--ink);
 }
 [data-theme="light"] .btn-amazon::after {
-  background: linear-gradient(90deg, transparent, rgba(10, 10, 11, 0.07), transparent);
+  background: linear-gradient(90deg, transparent, rgba(8, 20, 48, 0.07), transparent);
 }
 @media (prefers-reduced-motion: reduce) {
   .btn-amazon,
@@ -880,7 +881,7 @@ select option {
 }
 .testi-dialog {
   margin: auto; /* centre in the top layer */
-  box-shadow: 0 0 0 1px rgba(198, 242, 78, 0.2), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 0 0 1px rgba(255, 45, 45, 0.2), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
 }
 .testi-dialog[open] {
   animation: testi-dialog-in 0.28s var(--ease-premium);
@@ -900,7 +901,7 @@ select option {
 /* ---------- review card header band ----------
    A flat tint rather than a colour fill: the band has to sit on ink-raised in
    dark theme and white in light, so it's expressed as a neutral overlay that
-   works over either. The nib watermark gives it the same texture the CTA
+   works over either. The G-mark watermark gives it the same texture the CTA
    banner uses, tying the card back to the rest of the site. */
 .testi-band {
   background: rgba(255, 255, 255, 0.045);
@@ -908,7 +909,7 @@ select option {
   overflow: hidden;
 }
 [data-theme="light"] .testi-band {
-  background: rgba(10, 10, 11, 0.04);
+  background: rgba(8, 20, 48, 0.04);
 }
 .testi-band-mark {
   position: absolute;
@@ -920,8 +921,8 @@ select option {
   background: var(--lime);
   opacity: 0.07;
   pointer-events: none;
-  -webkit-mask-image: url("/images/mark-nib-solid.svg");
-  mask-image: url("/images/mark-nib-solid.svg");
+  -webkit-mask-image: url("/images/logo-mark.svg");
+  mask-image: url("/images/logo-mark.svg");
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: contain;

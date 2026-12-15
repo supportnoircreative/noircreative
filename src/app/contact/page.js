@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 export const metadata = {
   title: "Contact",
   description:
-    "Start a project with Noir Creative. Tell us what you're building and we'll reply within one business day.",
+    "Start a project with Grid Space. Tell us what you're building and we'll reply within one business day.",
   alternates: { canonical: "/contact" },
 };
 

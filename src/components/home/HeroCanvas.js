@@ -5,9 +5,9 @@ import { useEffect, useRef } from "react";
 const GLYPHS = ["{ }", "</>", "01", "=>", "[ ]", "fx()", "git", "npm i", "AI", "...", "const", "01101", "#", "*", "&&", "( )"];
 const COLOR_MAP = {
   ash: "154,160,166",
-  lime: "198,242,78",
+  lime: "255,45,45",
   violet: "124,92,255",
-  ink: "10,10,11",
+  ink: "8,20,48",
   neon: "106,156,26",
 };
 

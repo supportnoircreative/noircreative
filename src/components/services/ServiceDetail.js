@@ -20,7 +20,7 @@ export function ServiceDetail({ service }) {
   return (
     <>
       {/* ---------- header ---------- */}
-      <section className="border-b border-(--line) bg-[radial-gradient(circle_at_88%_0%,rgba(198,242,78,.10),transparent_42%)] px-5 pb-20 pt-[176px] md:px-8">
+      <section className="border-b border-(--line) bg-[radial-gradient(circle_at_88%_0%,rgba(255,45,45,.10),transparent_42%)] px-5 pb-20 pt-[176px] md:px-8">
         <div className="mx-auto max-w-[1220px]">
           <Reveal immediate>
             <Link

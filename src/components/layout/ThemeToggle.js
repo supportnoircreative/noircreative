@@ -3,7 +3,7 @@
 import { Sun, Moon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const THEME_KEY = "noir-theme";
+const THEME_KEY = "gs-theme";
 
 export function ThemeToggle({ className }) {
   function applyTheme(next) {
@@ -15,7 +15,7 @@ export function ThemeToggle({ className }) {
       /* storage unavailable — theme still applies for the session */
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", next === "light" ? "#F4F4EF" : "#0A0A0B");
+    if (meta) meta.setAttribute("content", next === "light" ? "#F4F4EF" : "#081430");
   }
 
   function toggle() {

@@ -63,7 +63,7 @@ export function WorkCard({ project }) {
             {project.full}
           </p>
         </div>
-        <span className="flex size-[52px] flex-none items-center justify-center rounded-full bg-lime text-ink shadow-[0_1px_0_rgba(255,255,255,.5)_inset,0_10px_22px_-8px_rgba(198,242,78,.55)] transition-transform duration-300 group-hover:rotate-45 group-hover:scale-[1.06] max-sm:size-9">
+        <span className="flex size-[52px] flex-none items-center justify-center rounded-full bg-lime text-ink shadow-[0_1px_0_rgba(255,255,255,.5)_inset,0_10px_22px_-8px_rgba(255,45,45,.55)] transition-transform duration-300 group-hover:rotate-45 group-hover:scale-[1.06] max-sm:size-9">
           <ArrowUpRight size={18} strokeWidth={1.6} className="max-sm:size-[14px]" />
         </span>
       </div>

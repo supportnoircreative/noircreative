@@ -26,15 +26,15 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('noir-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('gs-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 export const metadata = {
   title: {
-    default: "Noir Creative LLC | Digital Engineering & Design Collective",
-    template: "%s | Noir Creative LLC",
+    default: "Grid Space | Digital Engineering & Design Collective",
+    template: "%s | Grid Space",
   },
   description:
-    "Noir Creative transforms bold ideas into lasting digital experiences: brand design, web development, digital marketing and brand strategy for ambitious businesses.",
+    "Grid Space transforms bold ideas into lasting digital experiences: brand design, web development, digital marketing and brand strategy for ambitious businesses.",
   metadataBase: new URL(site.url),
   /* No `alternates.canonical` here on purpose: metadata set on the root layout
      is inherited by every route, so a canonical of "/" made each page declare
@@ -48,8 +48,8 @@ export const metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "Noir Creative LLC",
-    title: "Noir Creative LLC | Where Bold Ideas Get Built",
+    siteName: "Grid Space",
+    title: "Grid Space | Where Bold Ideas Get Built",
     description: "Digital Engineering & Design Collective. Fusing technical mastery with visual excellence.",
     // Must be raster: Facebook, LinkedIn and X do not render SVG, so an SVG
     // here means links preview with no image at all.
@@ -58,7 +58,7 @@ export const metadata = {
         url: "/images/og-default.png",
         width: 1200,
         height: 630,
-        alt: "Noir Creative LLC",
+        alt: "Grid Space",
       },
     ],
   },
@@ -70,14 +70,14 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Noir Creative LLC | Where Bold Ideas Get Built",
+    title: "Grid Space | Where Bold Ideas Get Built",
     description: site.description,
     images: ["/images/og-default.png"],
   },
 };
 
 export const viewport = {
-  themeColor: "#F4F4EF",
+  themeColor: "#081430",
 };
 
 export default function RootLayout({ children }) {

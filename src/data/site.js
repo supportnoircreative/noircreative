@@ -1,17 +1,17 @@
 import { AMAZON_PATH } from "@/data/amazonVa";
 export const site = {
-  name: "Noir Creative LLC",
+  name: "Grid Space",
   /* Canonical origin. Single source for metadataBase, the sitemap, robots.txt
      and structured data, so they can never drift apart. No trailing slash.
 
      Must be the hostname that actually serves, NOT one that redirects: the
      host 308s the apex to www, so canonicals and sitemap entries built from
      the apex would every one of them point at a redirect. */
-  url: "https://www.noircreativellc.com",
+  url: "https://www.gridspaceagency.com",
   tagline: "Digital Engineering & Design Collective",
   description:
     "Digital Engineering & Design Collective. Fusing technical mastery with visual excellence.",
-  email: "info@noircreativellc.com",
+  email: "gridspaceagency@gmail.com",
   phone: "+1 (628) 272-4787",
   phoneHref: "tel:+16282724787",
 };

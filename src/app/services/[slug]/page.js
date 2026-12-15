@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
       type: "article",
-      title: `${service.title} | Noir Creative LLC`,
+      title: `${service.title} | Grid Space`,
       description: service.short,
     },
   };

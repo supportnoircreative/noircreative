@@ -24,7 +24,7 @@ export function Solutions() {
     <section className="px-5 py-[130px] max-sm:py-[64px] md:px-8">
       <div className="mx-auto max-w-[1220px]">
         <SectionHead
-          eyebrow="Why Noir Creative"
+          eyebrow="Why Grid Space"
           title="A solution for every growth problem."
           desc="Three pillars behind every engagement, whether it's a single brand refresh or a full digital rebuild."
         />

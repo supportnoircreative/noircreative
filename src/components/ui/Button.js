@@ -7,7 +7,7 @@ const base =
 
 const variants = {
   primary:
-    "bg-lime text-ink border-transparent shadow-[0_1px_0_rgba(255,255,255,.45)_inset,0_14px_28px_-12px_rgba(198,242,78,.55)] hover:bg-[#d6ff69] hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,.55)_inset,0_18px_34px_-12px_rgba(198,242,78,.7)]",
+    "bg-lime text-ink border-transparent shadow-[0_1px_0_rgba(255,255,255,.45)_inset,0_14px_28px_-12px_rgba(255,45,45,.55)] hover:bg-[#ff5656] hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,.55)_inset,0_18px_34px_-12px_rgba(255,45,45,.7)]",
   dark: "bg-ink text-bone border-transparent shadow-[0_14px_28px_-14px_rgba(0,0,0,.7)] hover:bg-black hover:-translate-y-0.5",
   outline:
     "border-(--line-strong) text-text-1 hover:border-text-1 hover:-translate-y-0.5",

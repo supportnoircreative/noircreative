@@ -25,12 +25,8 @@ export function Footer() {
       <div className="mx-auto max-w-[1220px] px-5 md:px-8">
         <div className="grid grid-cols-1 gap-9 pb-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.7fr_1fr] lg:gap-10">
           <div>
-            <Link href="/" aria-label="Noir Creative, home">
-              <LogoWordmark
-                width={46}
-                height={28}
-                className="mb-[22px] h-[26px] w-auto"
-              />
+            <Link href="/" aria-label="Grid Space, home">
+              <LogoWordmark className="mb-[22px] h-[30px]" textClassName="text-[18px]" />
             </Link>
             <p className="max-w-[34ch] text-[13.5px] text-ash">
               Digital Engineering &amp; Design Collective. Fusing technical mastery with visual
@@ -65,7 +61,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-5 border-t border-(--line) py-[26px] text-[12.5px] text-ash">
           <span>
-            © {new Date().getFullYear()} Noir Creative LLC. All rights reserved.
+            © {new Date().getFullYear()} Grid Space. All rights reserved.
           </span>
         </div>
       </div>

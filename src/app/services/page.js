@@ -9,7 +9,7 @@ import { servicesSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
 export const metadata = {
   title: "Services",
   description:
-    "Graphic design, web development, digital marketing, brand strategy, Amazon growth, graphic design, web development, digital marketing, brand strategy, UI/UX design, video editing and Walmart account management: eight disciplines under one accountable Noir Creative team.",
+    "Graphic design, web development, digital marketing, brand strategy, Amazon growth, graphic design, web development, digital marketing, brand strategy, UI/UX design, video editing and Walmart account management: eight disciplines under one accountable Grid Space team.",
   alternates: { canonical: "/services" },
 };
 

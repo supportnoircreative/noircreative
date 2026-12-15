@@ -13,7 +13,7 @@ const ACCENTS = {
   lime: {
     value: "lime-accent",
     rail: "border-lime/25",
-    glow: "bg-[radial-gradient(circle_at_18%_0%,rgba(198,242,78,.12),transparent_55%)]",
+    glow: "bg-[radial-gradient(circle_at_18%_0%,rgba(255,45,45,.12),transparent_55%)]",
     tabOn: "border-lime/45 text-text-1",
   },
   violet: {

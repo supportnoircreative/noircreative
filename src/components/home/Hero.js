@@ -12,12 +12,12 @@ const chips = [
   { text: "const brand = bold;", className: "top-[22%] left-[7%]", delay: "0s" },
   { text: "npm run ship", className: "top-[16%] right-[9%] code-chip--lime", delay: "1.4s" },
   { text: "{ growth: true }", className: "bottom-[20%] left-[11%]", delay: "2.6s" },
-  { text: "<Noir/>", className: "bottom-[26%] right-[7%] code-chip--violet", delay: "0.8s" },
+  { text: "<Grid/>", className: "bottom-[26%] right-[7%] code-chip--violet", delay: "0.8s" },
 ];
 
 export function Hero() {
   return (
-    <section className="hero relative overflow-hidden bg-[radial-gradient(circle_at_86%_4%,rgba(198,242,78,.12),transparent_40%),radial-gradient(circle_at_2%_96%,rgba(124,92,255,.12),transparent_38%)] px-5 pb-[60px] pt-[150px] md:px-8 md:pb-[90px] md:pt-[210px]">
+    <section className="hero relative overflow-hidden bg-[radial-gradient(circle_at_86%_4%,rgba(255,45,45,.12),transparent_40%),radial-gradient(circle_at_2%_96%,rgba(124,92,255,.12),transparent_38%)] px-5 pb-[60px] pt-[150px] md:px-8 md:pb-[90px] md:pt-[210px]">
       <HeroCanvasLazy />
       <div
         aria-hidden="true"
@@ -54,7 +54,7 @@ export function Hero() {
           />
           <Reveal immediate>
             <p className="mx-auto mt-[30px] max-w-[56ch] text-lg text-body">
-              Noir Creative transforms ambitious ideas into lasting digital experiences and
+              Grid Space transforms ambitious ideas into lasting digital experiences and
               manage your Amazon store like never before
             </p>
           </Reveal>

@@ -15,7 +15,7 @@ export function AmazonHero() {
   const [plain, accent] = hero.title;
 
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_50%_-10%,rgba(198,242,78,.11),transparent_48%),radial-gradient(circle_at_100%_100%,rgba(124,92,255,.09),transparent_40%)] px-5 pb-[72px] pt-[176px] text-center max-sm:pt-[150px] md:px-8">
+    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_50%_-10%,rgba(255,45,45,.11),transparent_48%),radial-gradient(circle_at_100%_100%,rgba(124,92,255,.09),transparent_40%)] px-5 pb-[72px] pt-[176px] text-center max-sm:pt-[150px] md:px-8">
       <div className="relative mx-auto max-w-[1220px]">
         <Reveal immediate>
           <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-(--line-strong) px-4 py-2">

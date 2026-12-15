@@ -1,4 +1,5 @@
 import { EMAIL_RE } from "@/lib/utils";
+import { site } from "@/data/site";
 import { ackEmail, inquiryEmail, sendEmail } from "@/lib/emails";
 
 export async function POST(request) {
@@ -29,7 +30,7 @@ export async function POST(request) {
 
   try {
     await sendEmail({
-      to: process.env.CONTACT_EMAIL || "info@noircreativellc.com",
+      to: site.email,
       replyTo: email,
       ...inquiry,
     });

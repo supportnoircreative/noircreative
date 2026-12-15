@@ -4,8 +4,7 @@ import { Children, cloneElement, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { EMAIL_RE, cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
-// Read from the single source rather than hardcoding: the previous literal
-// here pointed at noircreative.com, missing the "llc" in the real domain.
+// Read from the single source rather than hardcoding the address here.
 import { site } from "@/data/site";
 
 const initialStatus = { type: null, text: "" };

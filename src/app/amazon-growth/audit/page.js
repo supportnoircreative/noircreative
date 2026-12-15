@@ -31,7 +31,7 @@ export default function AmazonAuditPage() {
           "audit" button, so the form should be in view without scrolling. */}
       <section
         id="audit-form"
-        className="bg-[radial-gradient(circle_at_88%_0%,rgba(198,242,78,.10),transparent_42%)] px-5 pb-[110px] pt-[130px] max-sm:pb-[80px] max-sm:pt-[112px] md:px-8"
+        className="bg-[radial-gradient(circle_at_88%_0%,rgba(255,45,45,.10),transparent_42%)] px-5 pb-[110px] pt-[130px] max-sm:pb-[80px] max-sm:pt-[112px] md:px-8"
       >
         <div className="mx-auto max-w-[1220px]">
           <div className="mx-auto mb-10 max-w-[760px] text-center max-sm:mb-8">

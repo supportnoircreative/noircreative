@@ -1,33 +1,41 @@
-// Noir Creative — branded email templates (Resend delivery)
+// Grid Space — branded email templates (Resend delivery)
 // Brand tokens mirrored from src/app/globals.css:
-// Ink #0A0A0B · Ink-raised #131315 · Bone #F4F4EF · Signal Lime #C6F24E · Ash #6E7278 · Body #B4B8BE
-// Rule: flat color only, no gradients. Lime = clickable things only. Sharp 2px corners.
+// Navy #081430 · Navy-raised #0F2150 · Bone #F4F4EF · Signal Red #FF2D2D · Ash #8D93A3 · Body #B4B8BE
+// Rule: flat color only, no gradients. The accent (still named `lime` below) = clickable things only.
+
+import { site } from "@/data/site";
 
 const TOKENS = {
-  ink: "#0A0A0B",
-  inkRaised: "#131315",
+  ink: "#081430",
+  inkRaised: "#0F2150",
   bone: "#F4F4EF",
-  lime: "#C6F24E",
-  ash: "#6E7278",
+  lime: "#FF2D2D",
+  ash: "#8D93A3",
   body: "#B4B8BE",
-  line: "#232326",
-  lineStrong: "#2E2E32",
+  line: "#1C2C55",
+  lineStrong: "#26386A",
   radius: "2px",
 };
 
-const SITE_URL = process.env.SITE_URL || "https://www.noircreativellc.com";
+const SITE_URL = site.url;
 
 const SITE = {
-  name: "Noir Creative",
-  legal: "Noir Creative LLC",
+  name: "Grid Space",
+  legal: "Grid Space",
   tagline: "Digital Engineering & Design Collective",
-  email: process.env.CONTACT_EMAIL || "info@noircreativellc.com",
+  email: site.email,
   phone: "+1 (628) 272-4787",
   phoneHref: "tel:+16282724787",
 };
 
+/* The sender address must be on a domain verified in Resend, so it still comes
+   from RESEND_FROM_EMAIL (set in Vercel). Only its address is used: the display
+   name is always the brand, so an env value left over from an old name can't
+   leak into client inboxes. */
 export function fromEmail() {
-  return process.env.RESEND_FROM_EMAIL || "Noir Creative <info@noircreativellc.com>";
+  const raw = process.env.RESEND_FROM_EMAIL || "info@gridspaceagency.com";
+  const address = (raw.match(/<([^>]+)>/)?.[1] || raw).trim();
+  return `Grid Space <${address}>`;
 }
 
 function esc(value) {
@@ -51,7 +59,7 @@ function wordmarkRow() {
     <tr>
       <td align="center" style="padding: 36px 32px 0 32px;">
         <div style="font-family:'Space Grotesk','Arial Black',Arial,sans-serif;font-size:23px;font-weight:800;letter-spacing:-0.03em;color:${TOKENS.bone};line-height:1;">
-          NOIR CREATIVE<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${TOKENS.lime};margin:0 0 0 7px;vertical-align:2px;"></span>
+          GRID SPACE<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${TOKENS.lime};margin:0 0 0 7px;vertical-align:2px;"></span>
         </div>
         <div style="font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:9px;font-weight:600;letter-spacing:0.22em;color:${TOKENS.ash};margin-top:8px;">
           ${esc(SITE.tagline.toUpperCase())}

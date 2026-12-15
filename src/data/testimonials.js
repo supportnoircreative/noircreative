@@ -26,7 +26,7 @@ export const testimonials = [
     rating: 5,
     category: "Web Development",
     quote:
-      "Hired Noir Creative to build our website for Nexus Guard and they honestly exceeded our expectations. Clean design, professional layout, and they truly understood our brand. Our clients have already complimented the site. They're now managing our social media as well, and we've had the same great experience. Fast delivery, easy to work with, and highly recommended!",
+      "Hired [Grid Space] to build our website for Nexus Guard and they honestly exceeded our expectations. Clean design, professional layout, and they truly understood our brand. Our clients have already complimented the site. They're now managing our social media as well, and we've had the same great experience. Fast delivery, easy to work with, and highly recommended!",
     name: "Nexus Guard",
     role: "Client",
   },
@@ -42,7 +42,7 @@ export const testimonials = [
     rating: 5,
     category: "Graphic Design",
     quote:
-      "NOIR Creative did EXACTLY what I contracted them to do: Turn my logo into a scalable vectorized image for print purposes. They gave me three different versions (full logo, icon only, and full logo without my tag line) in MULTIPLE options - full color, solid black, solid white, and more. They were affordable and FAST. I was able to order my marketing materials the SAME day that I hired them due to their super fast turn around time. 10 out of 10 stars!",
+      "[Grid Space] did EXACTLY what I contracted them to do: Turn my logo into a scalable vectorized image for print purposes. They gave me three different versions (full logo, icon only, and full logo without my tag line) in MULTIPLE options - full color, solid black, solid white, and more. They were affordable and FAST. I was able to order my marketing materials the SAME day that I hired them due to their super fast turn around time. 10 out of 10 stars!",
     name: "Patti Yost",
     role: "Client",
   },
@@ -58,7 +58,7 @@ export const testimonials = [
     rating: 5,
     category: "Web Development",
     quote:
-      "I had a great experience working with Noir Creative LLC. They were responsive, professional, and really listened to what I wanted for my website. The entire process was straightforward, and they kept me updated every step of the way.\n\nThe final website looks amazing, is easy to navigate, and perfectly represents my business. I've already received compliments on the design and user experience. If you're looking for someone who delivers quality work and genuinely cares about their clients, I highly recommend Noir Creative LLC.",
+      "I had a great experience working with [Grid Space]. They were responsive, professional, and really listened to what I wanted for my website. The entire process was straightforward, and they kept me updated every step of the way.\n\nThe final website looks amazing, is easy to navigate, and perfectly represents my business. I've already received compliments on the design and user experience. If you're looking for someone who delivers quality work and genuinely cares about their clients, I highly recommend [Grid Space].",
     name: "Mary David",
     role: "Client",
   },

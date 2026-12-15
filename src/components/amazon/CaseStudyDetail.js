@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { AMAZON_PATH, AMAZON_AUDIT_PATH } from "@/data/amazonVa";
 
 const ACCENTS = {
-  lime: { value: "lime-accent", glow: "bg-[radial-gradient(circle_at_88%_0%,rgba(198,242,78,.10),transparent_42%)]" },
+  lime: { value: "lime-accent", glow: "bg-[radial-gradient(circle_at_88%_0%,rgba(255,45,45,.10),transparent_42%)]" },
   violet: { value: "text-violet", glow: "bg-[radial-gradient(circle_at_88%_0%,rgba(124,92,255,.12),transparent_42%)]" },
 };
 
