@@ -3,7 +3,6 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/layout/BackToTop";
-import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { site } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -25,8 +24,6 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
 });
-
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('gs-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 export const metadata = {
   title: {
@@ -77,19 +74,19 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#081430",
+  themeColor: "#fafaf8",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
+      // The site is always shown in the light theme.
+      data-theme="light"
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* Entity data for the whole site. Individual pages add their own
             (FAQ, Service, breadcrumbs) on top of these. */}
         <JsonLd data={organizationSchema()} />
@@ -100,7 +97,6 @@ export default function RootLayout({ children }) {
         <main id="top">{children}</main>
         <Footer />
         <BackToTop />
-        <ThemeToggle className="fixed bottom-[10rem] right-[30px] z-50 shadow-lg" />
       </body>
     </html>
   );
