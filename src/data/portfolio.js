@@ -28,6 +28,8 @@ export const portfolio = [
   item("websites", "bacotes-mobile-detailing", "Bacote's Mobile Detailing website", 1440, 900, "https://www.bacotesmobiledetailing.com/"),
   item("websites", "avnub", "Avnu B website", 1440, 900, "https://avnub.com/"),
   item("websites", "d-shine-details", "DShine Details website", 1440, 900, "https://www.dshinedetails.com/"),
+  item("websites", "terralogistical", "Terra Logistical website", 1440, 900, "https://www.terralogisticalcompany.com/"),
+  item("websites", "elite-tax-pros", "Elite Tax Solutions website", 1440, 900, "https://www.elitetaxprosllc.com/"),
 
   item("logos", "tori-coffee", "Tori Coffee logo", 1080, 1080),
   item("logos", "doomed-angels", "Doomed Angels badge logo", 640, 640),
