@@ -1,7 +1,8 @@
 /* Design portfolio shown on /work. Images live in public/portfolio/<category>/
    as <slug>.webp (full size, for the viewer) and <slug>-sm.webp (720px wide,
    for the grid). `w`/`h` are the full image's pixel size, so the grid can
-   reserve the right space before each image loads. */
+   reserve the right space before each image loads. `url` (websites only)
+   links to the live site. */
 
 export const portfolioCategories = [
   { id: "logos", label: "Logos" },
@@ -10,7 +11,7 @@ export const portfolioCategories = [
   { id: "music-covers", label: "Music covers" },
 ];
 
-const item = (category, slug, title, w, h) => ({
+const item = (category, slug, title, w, h, url) => ({
   id: `${category}/${slug}`,
   category,
   title,
@@ -18,6 +19,7 @@ const item = (category, slug, title, w, h) => ({
   h,
   src: `/portfolio/${category}/${slug}.webp`,
   thumb: `/portfolio/${category}/${slug}-sm.webp`,
+  url,
 });
 
 export const portfolio = [

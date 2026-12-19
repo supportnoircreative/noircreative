@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { portfolio, portfolioCategories } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -85,6 +85,11 @@ export function PortfolioGallery() {
                 decoding="async"
                 className="h-auto w-full transition-transform duration-500 ease-(--ease) group-hover:scale-[1.03]"
               />
+              {p.url && (
+                <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[rgba(8,20,48,.78)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-bone">
+                  Live site <ArrowUpRight size={11} />
+                </span>
+              )}
               <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-[linear-gradient(transparent,rgba(8,20,48,.85))] px-4 pt-10 pb-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                 <span className="text-[13.5px] font-medium text-bone">{p.title}</span>
                 <span className="flex-none font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#ff8080]">
@@ -120,11 +125,23 @@ export function PortfolioGallery() {
                 height={current.h}
                 className="max-h-[calc(100dvh-120px)] w-auto max-w-full rounded-lg object-contain shadow-2xl"
               />
-              <figcaption className="text-center text-[13px] text-bone">
-                {current.title}
-                <span className="ml-2 font-mono text-[11px] text-[#9aa0a6]">
-                  {openIndex + 1} / {items.length}
+              <figcaption className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center text-[13px] text-bone">
+                <span>
+                  {current.title}
+                  <span className="ml-2 font-mono text-[11px] text-[#9aa0a6]">
+                    {openIndex + 1} / {items.length}
+                  </span>
                 </span>
+                {current.url && (
+                  <a
+                    href={current.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-lime px-4 py-1.5 text-[12.5px] font-semibold text-ink hover:bg-[#ff5656]"
+                  >
+                    Visit live site <ArrowUpRight size={14} />
+                  </a>
+                )}
               </figcaption>
             </figure>
             <button

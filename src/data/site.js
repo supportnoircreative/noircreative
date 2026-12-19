@@ -12,8 +12,8 @@ export const site = {
   description:
     "Digital Engineering & Design Collective. Fusing technical mastery with visual excellence.",
   email: "gridspaceagency@gmail.com",
-  phone: "+1 (628) 272-4787",
-  phoneHref: "tel:+16282724787",
+  phone: "+1 (504) 944-5444",
+  phoneHref: "tel:+15049445444",
 };
 
 export const navLinks = [
