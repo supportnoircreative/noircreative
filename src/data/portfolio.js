@@ -24,9 +24,9 @@ const item = (category, slug, title, w, h, url) => ({
 });
 
 export const portfolio = [
-  item("websites", "smallest-detail-auto-spa", "Smallest Detail Auto Spa website", 1440, 900, "https://smallestdetailautospa.com/"),
   item("websites", "juan-and-only-detailing", "Juan and Only Detailing website", 1440, 900, "https://www.juanandonlydetailing.com/"),
   item("websites", "bacotes-mobile-detailing", "Bacote's Mobile Detailing website", 1440, 900, "https://www.bacotesmobiledetailing.com/"),
+  item("websites", "avnub", "Avnu B website", 1440, 900, "https://avnub.com/"),
   item("websites", "d-shine-details", "DShine Details website", 1440, 900, "https://www.dshinedetails.com/"),
 
   item("logos", "tori-coffee", "Tori Coffee logo", 1080, 1080),
